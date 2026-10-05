@@ -37,11 +37,155 @@ Dicho de otra manera, utilizaremos las reglas de *diferenciación ordinaria* a u
 - Para calcular $∂z/∂x$, derivamos mientras tratamos a $y$ como constante.
 - Para calcular $∂z/∂y$, derivamos mientras tratamos a $x$ como constante.
 
-## Ejemplos
+## Ejemplos {.smaller}
 
 1. Derivemos parcialmente $z=4x^3y^2-4x^2+y^6+1$
 
+$$
+\frac{∂z}{∂x}=12x^2y^2-8x
+$$
+
+$$
+\frac{∂z}{∂y}=8x^3y+6y^5
+$$
+
+## {.smaller}
+
 2. Si $f(x,y)=x^5y^{10} cos(xy^2)$, encontremos $f_y$
+
+::: {.callout-note}
+## Derivada de un producto
+$$
+(uv)'=u'v + uv'
+$$
+:::
+
+Si sabemos que
+
+$$
+u = x^5y^{10}; \ v = cos(xy^2)
+$$
+
+entonces
+
+$$
+u' = 10x^5y^9; \ v' = -2xy ⋅ sen(xy^2)
+$$
+
+## {.smaller}
+
+Dando la forma adecuada, queda:
+
+$$
+\frac{∂z}{∂y} = (10x^5y^9)[cos(xy^2)] + (x^5y^{10})[-2xy⋅sen(xy^2)] =
+$$
+
+$$
+10x^5y^9 ⋅ cos(xy^2) - 2x^6y^{11} ⋅ sen(xy^2) =
+$$
+
+$$
+\boxed{2x^5y^9 \left[5cos(xy^2)-xy^2 ⋅ sen(xy^2)\right]}
+$$
+
+## {.smaller}
+
+3. Encuentre $∂w/∂z$ para la función $w$:
+
+$$
+w = \frac{x^2-z^2}{y^2+z^2}
+$$
+
+::: {.callout-note}
+## Derivada de un cociente
+$$
+\left(\frac{u}{v}\right)'=\frac{u'v - uv'}{v²}
+$$
+:::
+
+## {.smaller}
+
+Sabremos que:
+
+$$
+u = x^2-z^2; \ v = y^2+z^2
+$$
+
+Por lo que obtenemos:
+
+$$
+u' = -2z; \ v' = 2z
+$$
+
+Sigamos la fórmula
+
+$$
+\frac{(-2z)(y^2+z^2) - (x^2-z^2)(2z)}{(y^2+z^2)^2} =
+$$
+
+$$
+\frac{-2y^2z - 2z^3 - (2x^2z - 2z^3)}{(y^2+z^2)^2} =
+$$
+
+$$
+\frac{-2y^2z - 2z^3 - 2x^2z + 2z^3)}{(y^2+z^2)^2} =
+$$
+
+## {.smaller}
+
+Factorizando:
+
+$$
+\frac{-2y^2z - 2x^2z}{(y^2+z^2)^2} = \boxed{\frac{-2z(x^2 + y^2)}{(y^2+z^2)^2}}
+$$
+
+## {.smaller}
+
+4. Teniendo la siguiente función de tres variables:
+
+$$
+f(x,y,t) = e^{-3πt}\ cos(4x) \ sen(6y)
+$$
+
+comprobar que las tres expresiones que se muestran son sus tres derivadas parciales:
+
+$$
+f_x = -4e^{-3πt}\ sen(4x)\ sen(6y)
+$$
+
+$$
+f_y = 6e^{-3πt}\ cos(4x)\ cos(6y)
+$$
+
+$$
+f_t = -3πe^{-3πt}\ cos(4x)\ sen(6y)
+$$
+
+## Uso de Maxima
+
+Resolvamos los ejemplos propuestos anteriormente. En el caso del primero, creamos la función:
+
+```maxima
+f(x,y):= 4*x^3*y^2 - 4*x^2 + y^6 + 1;
+```
+
+y calculamos sus derivadas parciales. Primero con $x$:
+
+```maxima
+diff(f(x,y), x);
+```
+
+y luego con $y$:
+
+```maxima
+diff(f(x,y), y);
+```
+
+
+
+
+
+
 
 
 
