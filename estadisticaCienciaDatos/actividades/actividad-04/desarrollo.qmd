@@ -1,0 +1,89 @@
+---
+title: Actividad 4
+document: html
+---
+
+## Parte 1. Análisis de distribución normal
+
+Imagina que trabajas como analista de datos en una empresa llamada DataInsights Inc. Recientemente, la compañía lanzó un estudio sobre el tiempo de entrega de pedidos y quiere analizar si estos tiempos siguen una distribución normal.
+
+Se tiene la siguiente muestra de tiempos de entrega (en días) de 65 pedidos:
+
+```{r}
+tiempo_entrega <- c(5,7,6,8,5,6,7,8,7,6,5,8,7,6,5,7,8,5,6,7,8,5,6,7,8,6,5,7,8,6,5,7,6,
+                    8,5,6,7,8,6,5,7,8,5,6,7,8,7,6,5,7,8,5,6,7,8,7,6,5,7,8,5,6,7,8,7)
+tiempo_entrega
+```
+
+1. A través del programa R, realiza un análisis de distribución normal considerando lo siguiente:
+a. Calcula la media y la desviación estándar de los tiempos de entrega.
+
+```{r}
+media <- mean(tiempo_entrega)
+media
+
+desvest <- sd(tiempo_entrega)
+desvest
+```
+
+b. Utiliza los datos calculados para crear un histograma.
+
+```{r}
+h <- hist(tiempo_entrega, main = "Histograma de frecuencias",
+    ylab = "Frecuencia", breaks = c(4,5,6,7,8), ylim = c(0,20))
+grid(nx = NA, ny = NULL, lty = 2, col = "gray", lwd = 1)
+hist(tiempo_entrega, add = TRUE, breaks = c(4,5,6,7,8))
+text(h$mids,h$counts,labels=h$counts, adj=c(0.5, -0.5))
+print(h)
+```
+
+c. ¿Cuál es el tiempo de entrega del 95.4% de los pedidos de Data Insights Inc.?
+
+```{r}
+quantile(tiempo_entrega, probs = 0.954)
+```
+
+d. ¿Cuál es la probabilidad de que un pedido se entregue en menos de 4 días?
+
+```r
+0
+```
+
+## Parte 2. Estimación con intervalos de confianza.
+
+Además, DataInsights Inc. desea estimar el tiempo promedio de entrega con dos intervalos de confianza como se muestra a continuación:
+
+a. Calcula el intervalo de confianza del 95 % utilizando R Studio.
+
+```{r}
+n <- 65
+z95 <- 1.96
+eem <- desvest / sqrt(n)
+
+# Límite inferior
+inferior <- media - z95 * eem
+inferior
+
+# Límite superior
+superior <- media + z95 * eem
+superior
+```
+
+b. Calcula el intervalo de confianza del 90% utilizando R Studio.
+
+```{r}
+z90 <- 1.645
+
+# Límite inferior
+inferior <- media - z90 * eem
+inferior
+
+# Límite superior
+superior <- media + z90 * eem
+superior
+```
+
+c. Compara el resultado de los incisos anteriores y responde la siguiente pregunta: ¿Qué significa la diferencia entre los resultados del inciso a y del inciso b?
+
+
+
