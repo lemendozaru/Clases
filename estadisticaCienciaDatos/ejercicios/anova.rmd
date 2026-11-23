@@ -1,0 +1,38 @@
+---
+title: "ANOVA"
+output: html_notebook
+---
+
+```{r}
+datos <- data.frame(
+  categoria = rep(c("Subcompacto", "Compacto","Mediano", "Grande"), each = 5),
+  desaceleracion = c(55,47,59,49,42,
+                     57,57,46,54,51,
+                     45,53,49,51,46,
+                     44,45,39,58,44)
+)
+```
+
+```{r}
+# Realizar el anova
+modeloAnova <- aov(desaceleracion ~ categoria, data = datos)
+
+# Crear la tabla anova
+tablaAnova <- summary(modeloAnova)
+tablaAnova
+```
+
+```{r}
+# Obtener el valor F 
+valorF <- tablaAnova[[1]][1, "F value"]
+
+# Calcular el valor crítico
+valorCriticoF <- qf(0.95,3,16)
+
+# Realizar prueba de hipótesis
+if (valorF > valorCriticoF) {
+    print("Rechazamos la nula")
+} else {
+  print("No rechazamos la nula")
+}
+```
