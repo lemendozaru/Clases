@@ -1,0 +1,27 @@
+---
+title: "Correlación múltiple"
+output: html_notebook
+---
+
+```{r}
+datos <- data.frame(
+  y = c(650,182,130,164,264,404,134),
+  x1 = c(63.5,19.9,47.1,30.4,44.9,12.9,95),
+  x2 = c(852624,103994,395012,209232,179805,78504,770000)
+)
+```
+
+```{r}
+cor(datos)
+```
+
+```{r}
+# Ajuste del modelo
+modelo <- lm(y ~ x1 + x2, data = datos)
+
+# Calcular R múltiple
+correlacionMultiple <- sqrt(summary(modelo)$r.squared)
+
+# Imprimir 
+correlacionMultiple
+```

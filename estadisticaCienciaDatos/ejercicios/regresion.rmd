@@ -1,0 +1,18 @@
+---
+title: "Análisis de regresión"
+output: html_notebook
+---
+
+```{r}
+# Datos
+horasCapacitacion <- c(3,1,3,5)
+rendimientoVentas <- c(5,8,6,4)
+
+# Data frame
+datos <- data.frame(horasCapacitacion, rendimientoVentas)
+```
+
+```{r}
+modelo <- lm(rendimientoVentas ~ horasCapacitacion, data =  datos)
+summary(modelo)
+```

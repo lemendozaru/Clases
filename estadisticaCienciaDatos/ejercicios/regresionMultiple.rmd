@@ -1,0 +1,40 @@
+---
+title: "Regresión múltiple"
+output: html_notebook
+---
+
+```{r}
+# Datos
+y <- c(3375,2661,2073,2579,2858,2296,2812,2433,2266)
+x1 <- c(321.94,221.11,205.16,251.07,279.8,183.84,244.93,218.59,213.09)
+x2 <- c(2421,1841,15,152,1028,1967,1627,537,26)
+
+# Dataframe
+datos <- data.frame(y,x1,x2)
+
+# Regresión
+modeloRegresion <- lm(y ~ x1 + x2, data = datos)
+summary(modeloRegresion)
+```
+
+### Ecuación de regresión
+
+$$
+\hat{y}=711.7456+7.18x_1+0.1647x_2
+$$
+
+#### Pronósticos
+
+```{r}
+# Valores para pronosticar
+x1Prediccion <- 300
+x2Prediccion <- 1000
+```
+
+```{r}
+consumoEstimado <- coef(modeloRegresion)[1] + 
+  coef(modeloRegresion)[2] * x1Prediccion + 
+  coef(modeloRegresion)[3] * x2Prediccion
+
+print(consumoEstimado)
+```

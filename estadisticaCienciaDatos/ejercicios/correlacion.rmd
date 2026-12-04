@@ -1,0 +1,38 @@
+---
+title: "Correlación"
+output: html_notebook
+---
+
+```{r}
+# Datos
+x <- c(5,10,15)
+y <- c(10,30,50)
+```
+
+```{r}
+# Calcular correlación
+correlacion <- cor(x,y)
+correlacion
+```
+
+## Otra correlación
+
+```{r}
+x <- c(132,138,144,146,148,152,158,130,162,168,
+      172,174,180,180,188,194,194,200,200,204,
+      210,210,216,220,220)
+y <- c(130,134,132,140,150,144,150,122,160,150,
+       160,178,168,174,186,172,182,178,196,188,
+       180,196,210,190,202)
+```
+
+```{r}
+ # Crear gráfico
+ plot(x,y, main = "Dispersión", xlab = "Método 1",
+      ylab = "Método 2", col = "red", pch = 16,
+      cex = 1.0)
+```
+
+```{r}
+cor(x,y)
+```
