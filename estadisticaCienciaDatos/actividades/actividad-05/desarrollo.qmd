@@ -1,0 +1,97 @@
+---
+title: "Actividad 5"
+format: html
+---
+
+## Preparación de datos
+
+Revisen los tiempos de entrega para 168 pedidos seleccionados al azar para cada método (PKTQ001 y PKTQ002) proporcionados en las tablas.
+
+```{r}
+datos1 <- read.csv(file = "datasets/PKTQ001.csv")
+tiempo1 <- datos1$MINUTOS
+n1 <- length(tiempo1)
+datos2 <- read.csv(file = "datasets/PKTQ002.csv")
+tiempo2 <- datos2$MINUTOS
+n2 <- length(tiempo2)
+```
+
+## Cálculo de medias y varianzas
+
+- Calculen la media de los tiempos de entrega para cada método.
+
+```{r}
+media1 <- mean(tiempo1)
+media1
+
+media2 <- mean(tiempo2)
+media2
+```
+
+- Calculen la varianza de los tiempos de entrega para cada método.
+
+```{r}
+var1 <- var(tiempo1)
+var1
+
+var2 <- var(tiempo2)
+var2
+```
+
+## Diferencia de medias y error estándar
+
+- Calculen la diferencia entre las medias muestrales de los dos métodos.
+
+```{r}
+difMedias <- media1 - media2
+difMedias
+```
+
+- Utilicen la fórmula adecuada para calcular el error estándar de la estimación.
+
+```{r}
+SE <- sqrt((var1 / n1) + (var2 / n2))
+SE
+```
+
+## Intervalo de confianza
+
+- Construyan el intervalo de confianza al 95% para la diferencia de medias.
+
+```{r}
+inferior <- difMedias - 1.96 * SE
+inferior
+superior <- difMedias + 1.96 * SE
+superior
+```
+
+## Prueba de hipótesis
+
+- Establece la hipótesis nula y alterna para llevar a cabo una prueba de la diferencia de medias de los métodos de entrega.
+
+$$
+H_1: \mu_1 \neq \mu_2\\
+H_0: \mu_1 = \mu_2
+$$
+
+- Calculen el estadístico de prueba.
+
+```{r}
+pruebaZ <- (difMedias - 0) / SE
+pruebaZ
+```
+
+- Establece el área de rechazo.
+
+```{r}
+zRechazo <- 1.96
+```
+
+- Utilicen un nivel de significancia de 95%, para decidir si se debe o no rechazar la hipótesis nula.
+
+```{r}
+if(abs(pruebaZ) > zRechazo)
+  {print("Se rechaza H0")
+} else {print("No se puede rechazar H0")
+  }
+```

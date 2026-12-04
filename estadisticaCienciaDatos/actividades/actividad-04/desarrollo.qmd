@@ -15,8 +15,11 @@ tiempo_entrega <- c(5,7,6,8,5,6,7,8,7,6,5,8,7,6,5,7,8,5,6,7,8,5,6,7,8,6,5,7,8,6,
 tiempo_entrega
 ```
 
-1. A través del programa R, realiza un análisis de distribución normal considerando lo siguiente:
-a. Calcula la media y la desviación estándar de los tiempos de entrega.
+1.  A través del programa R, realiza un análisis de distribución normal considerando lo siguiente:
+
+<!-- -->
+
+a.  Calcula la media y la desviación estándar de los tiempos de entrega.
 
 ```{r}
 media <- mean(tiempo_entrega)
@@ -26,34 +29,40 @@ desvest <- sd(tiempo_entrega)
 desvest
 ```
 
-b. Utiliza los datos calculados para crear un histograma.
+b.  Utiliza los datos calculados para crear un histograma.
 
 ```{r}
 h <- hist(tiempo_entrega, main = "Histograma de frecuencias",
-    ylab = "Frecuencia", breaks = c(4,5,6,7,8), ylim = c(0,20))
+    ylab = "Frecuencia", breaks = seq(4.5,8.5, by = 1), ylim = c(0,20))
 grid(nx = NA, ny = NULL, lty = 2, col = "gray", lwd = 1)
-hist(tiempo_entrega, add = TRUE, breaks = c(4,5,6,7,8))
+hist(tiempo_entrega, add = TRUE, breaks = seq(4.5,8.5, by = 1))
 text(h$mids,h$counts,labels=h$counts, adj=c(0.5, -0.5))
 print(h)
 ```
 
-c. ¿Cuál es el tiempo de entrega del 95.4% de los pedidos de Data Insights Inc.?
+c.  ¿Cuál es el tiempo de entrega del 95.4% de los pedidos de Data Insights Inc.?
 
 ```{r}
-quantile(tiempo_entrega, probs = 0.954)
+# Regla empírica
+tiempoInferior <- media - 2*desvest
+tiempoInferior
+
+tiempoSuperior <- media + 2*desvest
+tiempoSuperior
 ```
 
-d. ¿Cuál es la probabilidad de que un pedido se entregue en menos de 4 días?
+d.  ¿Cuál es la probabilidad de que un pedido se entregue en menos de 4 días?
 
-```r
-0
-```
+    ```{r}
+    pMenor4 <- pnorm(4, media, desvest)
+    pMenor4
+    ```
 
 ## Parte 2. Estimación con intervalos de confianza.
 
 Además, DataInsights Inc. desea estimar el tiempo promedio de entrega con dos intervalos de confianza como se muestra a continuación:
 
-a. Calcula el intervalo de confianza del 95 % utilizando R Studio.
+a.  Calcula el intervalo de confianza del 95 % utilizando R Studio.
 
 ```{r}
 n <- 65
@@ -69,7 +78,7 @@ superior <- media + z95 * eem
 superior
 ```
 
-b. Calcula el intervalo de confianza del 90% utilizando R Studio.
+b.  Calcula el intervalo de confianza del 90% utilizando R Studio.
 
 ```{r}
 z90 <- 1.645
@@ -83,7 +92,4 @@ superior <- media + z90 * eem
 superior
 ```
 
-c. Compara el resultado de los incisos anteriores y responde la siguiente pregunta: ¿Qué significa la diferencia entre los resultados del inciso a y del inciso b?
-
-
-
+c.  Compara el resultado de los incisos anteriores y responde la siguiente pregunta: ¿Qué significa la diferencia entre los resultados del inciso a y del inciso b?
